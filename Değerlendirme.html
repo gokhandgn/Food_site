@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: sans-serif; display: flex;
+             justify-content: center; 
+             padding-top: 50px;
+              background-color: #c4bdbd; }
+        
+        .kutu {
+            background: white;
+            border: 2px solid #333;
+            padding: 30px;
+            width: 350px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .hidden { display: none; }
+
+        .buton-grubu { margin-top: 20px; display: flex; justify-content: space-around; }
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background: #eee;
+            transition: 0.2s;
+        }
+
+        button:hover { background: #ddd; transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <div id="degerlendirme-kutusu" class="kutu">
+        <h2 id="title">Bizi değerlendirmek için tıkla!</h2>
+        <div id="seçenekler" class="hidden">
+            <p>Deneyimin nasıldı?</p>
+            <div class="buton-grubu">
+                <button onclick="cevapla('Gelişmeli', event)"> Gelişmeli</button>
+                <button onclick="cevapla('İyi', event)"> İyi</button>
+                <button onclick="cevapla('Harika', event)"> Harika</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+       
+        const anakutu = document.getElementById('degerlendirme-kutusu');
+        const secenekler = document.getElementById('seçenekler');
+        const baslik = document.getElementById('title');
+
+        anakutu.onclick = function() {
+            secenekler.classList.remove('hidden');
+            baslik.innerText = "Puan verin:";
+        };
+
+        function cevapla(deger, event) {
+            event.stopPropagation(); 
+             anakutu.innerHTML = "<h2>Teşekkürler!</h2><p>Bize <b>" + deger + "</b> notunu verdin.</p>";
+            anakutu.style.borderColor = "#4CAF50"; 
+        }
+    </script>
+
+</body>
+</html>

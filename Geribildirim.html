@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Geri Bildirim</title>
+    <style>
+        body { font-family: sans-serif;
+             display: flex; 
+             justify-content: center;
+              padding: 50px; 
+              background-color: #cbc7c7; }
+        .kutu { background: white; 
+            padding: 30px; border-radius: 10px;
+             box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+             width: 350px; text-align: center; }
+        textarea { width: 100%;
+             height: 100px;
+              padding:10px; 
+              box-sizing: border-box;
+               border: 1px solid #ccc; 
+               border-radius: 5px; 
+                resize: none; }
+        button { width: 100%;
+             background: #007bff; 
+             color: white; 
+             border: none;
+              padding: 10px; margin-top: 10px; border-radius: 5px; cursor: pointer; 
+              font-size: 16px; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <div class="kutu">
+        <h3>Görüşlerinizi iletebilirsiniz</h3>
+        <textarea id="mesaj" placeholder="Mesajınız..."></textarea>
+        <button onclick="gonder()">Gönder</button>
+    </div>
+
+    <script>
+        function gonder() {
+            const mesaj = document.getElementById('mesaj').value;
+
+            if (mesaj.trim() === "") {
+                alert("Lütfen bir şeyler yazın");
+            } else {
+                alert("Görüşünüz iletildi, teşekkür ederiz");
+                document.getElementById('mesaj').value = "";
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+  .menu_but {
+    background-color: #e6630b;
+    color: white;
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.dropdown-content {
+    display: none; /* Varsayılan olarak GİZLİ */
+    position: absolute;
+    background-color: #f1f1f1;
+    border-radius: 4px;
+}
+
+
+.show {
+    display: block;
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yemeklerle Genel Kültür</title>
+    <style>
+        body { 
+            font-family: sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            margin-top: 150px; 
+            background-color: rgb(76, 186, 234); }
+        
+        .kutu { background-color: rgb(255, 255, 255);
+            width: 400px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+        
+        
+        .btn {
+             background-color: #ffffff;
+            color: #333;
+            border: 1px solid #ccc;
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            text-align: left;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        
+        .dogru { background-color: #87ed8a; color: white; } 
+        .yanlis { background-color: #dd6860; color: white; } 
+        
+        #sonraki-btn { display: none; margin-top: 15px; background-color: blue; color: white; border: none; padding: 10px;}
+    </style>
+</head>
+<body>
+
+    <div class="kutu">
+        <h2 id="soru-basligi">Sorular Yükleniyor...</h2>
+
+        <button class="btn" id="btn0" onclick="cevapVer(0)">Şık A</button>
+        <button class="btn" id="btn1" onclick="cevapVer(1)">Şık B</button>
+        <button class="btn" id="btn2" onclick="cevapVer(2)">Şık C</button>
+        <button class="btn" id="btn3" onclick="cevapVer(3)">Şık D</button>
+
+        <button id="sonraki-btn" onclick="siradakiSoru()">Sonraki Soru >></button>
+    </div>
+
+    <script>
+        
+       
+        
+        const sorular = [
+            {
+                soru: "1. Günümüzde İtalyan mutfağıyla özdeşleşen domates, Amerika'dan Avrupa'ya ilk getirildiğinde uzun süre neden yenmemiştir?",
+                secenekler: ["A. Dini sebeplerle yasaklandığı için", "B. Tadı çok ekşi bulunduğu için", "C. Zehirli olduğu düşünüldüğü için", "D. Çok pahalı olduğu için"],
+                dogruCevap: 2
+            },
+            {
+                soru: "2. Fransa ile özdeşleşen kruvasan (ay çöreği) aslında hangi tarihi olaya atıfta bulunarak Viyanada ortaya çıkmıştır?",
+                secenekler: ["A. II. Viyana Kuşatması", "B. Amerika'nın Keşfi", "C. Roma İmparatorluğu'nun Çöküşü", "D. Fransız İhtilali"],
+                dogruCevap: 0 
+            },
+            {
+                soru: "3. Efsaneye göre 'Sandviç', adını aldığı İngiliz Kontu tarafından hangi aktivite sırasında yemeğe ara vermemek için icat edilmiştir?",
+                secenekler: ["A. Kumar oynarken", "B. At sürerken", "C. Kitap okurken", "D. Avlanırken"],
+                dogruCevap: 0
+            },
+            {
+                soru: "4. Kahvenin anavatanı olarak kabul edilen ve keçilerin kahve meyvelerini yiyip enerjikleşmesiyle keşfedildiği söylenen ülke hangisidir?",
+                secenekler: ["A. Türkiye", "B. Brezilya", "C. Etiyopya", "D. Kolombiya"],
+                dogruCevap: 2
+            },
+            
+            {
+                soru: "5. Aztekler ve Mayalar tarafından Tanrıların yiyeceği olarak adlandırılan ve hatta para birimi olarak kullanılan yiyecek nedir?",
+                secenekler: ["A. Kakao", "B. Patates", "C. Mısır", "D. Vanilya"],
+                dogruCevap: 0
+            },
+            {
+                soru: "6. Modern pizzanın doğum yeri kabul edilen İtalyan şehri hangisidir?",
+                secenekler: ["A. Floransa", "B. Venedik", "C. Roma", "D. Napoli"],
+                dogruCevap: 3
+            },
+            {
+                soru: "7. Dünyanın en pahalı baharatı olarak bilinen ve bir çiçeğin sadece tepeciklerinden elde edilen baharat hangisidir?",
+                secenekler: ["A. Zencefil", "B. Karabiber", "C. Safran", "D. Tarçın"],
+                dogruCevap: 2
+            },
+            {
+                soru: "8. 'Yoğurt' kelimesinin kökeni hangi dilden gelmektedir?",
+                secenekler: ["A. Türkçe", "B. Farsça", "C. Arapça", "D. Yunanca"],
+                dogruCevap: 0
+            },
+            {
+                soru: "9. Japon mutfağının ünlüsü 'Suşi' (Sushi) kelimesi aslında ne anlama gelir?",
+                secenekler: ["A. Çiğ Balık", "B. Ekşi Pirinç", "C. Küçük Lokma", "D. Deniz Yosunu"],
+                dogruCevap: 1
+            },
+            {
+                soru: "10. Çay içme kültürünün ve çay bitkisinin ilk olarak nerede ortaya çıktığı kabul edilir?",
+                secenekler: ["A. Çin", "B. Hindistan", "C. Japonya", "D. Brezilya"],
+                dogruCevap: 0
+            }
+        ];
+
+        var sira = 0; 
+
+        // Sayfa açılınca ilk soruyu ekrana yazalım
+        soruyuEkranaYaz();
+
+        function soruyuEkranaYaz() {
+            
+            var aktifSoru = sorular[sira];
+
+            // 2. Başlığı değiştir
+            document.getElementById("soru-basligi").innerText = aktifSoru.soru;
+
+            // 3. Butonların üzerindeki yazıları değiştir
+            document.getElementById("btn0").innerText = aktifSoru.secenekler[0];
+            document.getElementById("btn1").innerText = aktifSoru.secenekler[1];
+            document.getElementById("btn2").innerText = aktifSoru.secenekler[2];
+            document.getElementById("btn3").innerText = aktifSoru.secenekler[3];
+
+            // 4. Renkleri temizle (Eski sorudan kalan yeşil/kırmızılar gitsin)
+            renkleriTemizle();
+            
+            // 5. Sonraki butonunu gizle
+            document.getElementById("sonraki-btn").style.display = "none";
+        }
+
+        function cevapVer(secilenSik) {
+            // secilenSik: Tıklanan butonun numarası (0, 1, 2 veya 3)
+            var aktifSoru = sorular[sira];
+            var dogruMu = (secilenSik == aktifSoru.dogruCevap);
+
+            // Tıklanan butonu bulalım
+            var butonId = "btn" + secilenSik; // örn: "btn0"
+            var tiklananButon = document.getElementById(butonId);
+
+            if (dogruMu) {
+                
+                tiklananButon.classList.add("dogru");
+            } else {
+                
+                tiklananButon.classList.add("yanlis");
+                
+                
+                var dogruButonId = "btn" + aktifSoru.dogruCevap;
+                document.getElementById(dogruButonId).classList.add("dogru");
+            }
+
+            // Cevap verildikten sonra "Sonraki Soru" butonu görünsün
+            document.getElementById("sonraki-btn").style.display = "block";
+        }
+
+        function siradakiSoru() {
+            sira++; // Sırayı bir artır (0 iken 1 yap)
+
+            // Eğer daha soru varsa ekrana yaz
+            if (sira < sorular.length) {
+                soruyuEkranaYaz();
+            } else {
+                // Soru kalmadıysa bitir
+                document.getElementById("soru-basligi").innerText = "Oyun Bitti! Tebrikler.";
+                document.getElementById("sonraki-btn").style.display = "none"; // Butonu gizle
+                document.getElementById("btn0").style.display="none"
+                document.getElementById("btn1").style.display="none"
+                document.getElementById("btn2").style.display="none"
+                document.getElementById("btn3").style.display="none"
+            }
+        }
+
+        function renkleriTemizle() {
+            // Tüm butonlardan dogru yanlısları sil
+            for(let i=0; i<4; i++) {
+                let buton = document.getElementById("btn" + i);
+                buton.classList.remove("dogru");
+                buton.classList.remove("yanlis");
+            }
+        }
+
+    </script>
+</body>
+</html>
